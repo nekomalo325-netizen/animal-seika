@@ -131,14 +131,14 @@
         </div>
       </div>
       <!-- スクロール誘導 -->
-      <a href="#topics" class="home-hero__scroll">
+      <a href="#topics-calendar" class="home-hero__scroll">
         <span>SCROLL</span>
         <span class="home-hero__scroll-line"></span>
       </a>
     </section>
 
     <!-- ── TOPICSセクション ── -->
-    <section class="home-topics" id="topics">
+    <section class="home-topics" id="topics-calendar">
       <div class="home-topics__inner">
 
         <!-- 左：スライダー（11月カレンダー → 12月カレンダー） -->
@@ -368,7 +368,9 @@
 
         <!-- 右：テキスト＆注釈（固定表示） -->
         <div class="home-topics__side" id="news"
-          style="display: flex; flex-direction: column; justify-content: center; padding: 32px 48px; text-align: left; align-items: flex-start; scroll-margin-top: calc(var(--header-height) + 10px);">
+          style="position: relative; display: flex; flex-direction: column; justify-content: center; padding: 32px 48px; text-align: left; align-items: flex-start; scroll-margin-top: calc(var(--header-height) + 10px);">
+          <span id="topics" aria-hidden="true"
+            style="position: absolute; top: 0; left: 0; width: 1px; height: 1px; scroll-margin-top: inherit;"></span>
           <h2 class="home-topics__heading" style="text-align: left; margin-bottom: 16px;">
             <span class="home-topics__heading-ja" data-i18n="home.topics.goods"
               style="font-size: 22px; font-weight: 700; color: var(--color-heading); letter-spacing: 0.1em; line-height: 1.5; margin: 0; display: block;">あにまる製菓グッズ頒布中</span>
@@ -617,6 +619,16 @@
   <!-- 多言語対応 -->
   <script src="js/i18n.js"></script>
   <script src="js/lang-switcher.js"></script>
+  <script>
+    // LINEの旧リンクと新リンクは、履歴のスクロール位置復元後も案内欄に揃える。
+    window.addEventListener('pageshow', function () {
+      if (location.hash === '#news' || location.hash === '#topics') {
+        requestAnimationFrame(function () {
+          document.getElementById('news').scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
+      }
+    });
+  </script>
 </body>
 
 </html>
