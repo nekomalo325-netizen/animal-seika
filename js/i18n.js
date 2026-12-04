@@ -48,6 +48,11 @@ const I18N_DATA = {
     zh: '<span style="font-weight: 600; color: #222;">11月初</span> 新款精品钥匙扣5款'
   },
   "home.topics.schedule.new2": {
+    ja: '<span style="font-weight: 600; color: #222;">12月中旬</span> 【NEW】ルナティックウォレット',
+    en: '<span style="font-weight: 600; color: #222;">Mid December</span> [NEW] Lunatic Wallet',
+    zh: '<span style="font-weight: 600; color: #222;">12月中旬</span> 【NEW】Lunatic Wallet'
+  },
+  "home.topics.schedule.new3": {
     ja: '<span style="font-weight: 600; color: #222;">12月末</span> シリアルカード第4弾',
     en: '<span style="font-weight: 600; color: #222;">Late December</span> Serial Card Vol.4',
     zh: '<span style="font-weight: 600; color: #222;">12月底</span> 限量编号卡片第4弹'
